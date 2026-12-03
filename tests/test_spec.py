@@ -157,7 +157,7 @@ class SourceSpecTest(unittest.TestCase):
     def test_google_ads_declared_inputs(self):
         spec = load_source_spec(REPO_ROOT / "sources/ads/google_ads")
         self.assertEqual(set(spec.config_keys),
-                         {"customer_ids", "login_customer_id", "start_date", "campaign_ids", "channel_types"})
+                         {"timezone", "customer_ids", "login_customer_id", "start_date", "campaign_ids", "channel_types"})
         self.assertEqual(set(spec.secret_keys), {"developer_token", "client_id", "client_secret", "refresh_token"})
         self.assertTrue(spec.config["customer_ids"].required)
         self.assertFalse(spec.config["login_customer_id"].required)

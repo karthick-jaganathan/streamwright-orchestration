@@ -14,7 +14,7 @@ Two providers, each read at run time (API first, a local file for development on
 An account's `region` (from its client) selects which region's secrets a run uses: see context.make_context, which
 maps the row's network + region onto `app_config`.
 
-PROTOTYPE: files are the development/testing path. In production both providers are the accounts API (commondb):
+PROTOTYPE: files are the development/testing path. In production both providers are the accounts API:
 STREAMWRIGHT_ACCOUNTS_URL / STREAMWRIGHT_SECRETS_URL return the same documents over HTTP.
 """
 

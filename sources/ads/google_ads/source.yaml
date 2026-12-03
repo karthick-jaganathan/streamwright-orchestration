@@ -6,8 +6,11 @@ kind: source
 name: google_ads
 description: Campaigns with their settings, and campaign performance with one row per campaign per day.
 
+timezone: "{{ config.timezone }}"     # the account's days: today, start_date and the report windows
+
 spec:
   config:
+    timezone: {type: string, default: UTC, description: "The account's IANA time zone, e.g. America/New_York"}
     customer_ids: {type: list, items: string, description: Customer IDs without dashes}
     login_customer_id: {type: string, required: false}
     start_date: {type: date, default: "-30d"}

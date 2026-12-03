@@ -142,7 +142,7 @@ def secret_env_name(name):
 
 def default_wrapper(node_name, ctx, overrides=None):
     """
-    `streamwright run <source> --stream <stream> --set ... --timezone <tz> --output duckdb:<warehouse>:<schema>
+    `streamwright run <source> --stream <stream> --set ... --output duckdb:<warehouse>:<schema>
     --allow-connector ...` and {STREAMWRIGHT_SECRET_<NAME>: value} for the source's secrets. The node maps to the source's
     `<stream>` via the network (ctx.stream_of: an alias when the network names it differently).
     """
@@ -155,7 +155,7 @@ def default_wrapper(node_name, ctx, overrides=None):
     argv = [streamwright_bin(), "run", str(ctx.source), "--stream", stream]
     for name, value in config.items():
         argv += ["--set", "%s=%s" % (name, value)]
-    argv += ["--timezone", ctx.timezone, "--output", "duckdb:%s:%s" % (ctx.warehouse_path, ctx.schema)]
+    argv += ["--output", "duckdb:%s:%s" % (ctx.warehouse_path, ctx.schema)]
     for connector in ctx.connectors:
         argv += ["--allow-connector", connector]
     secret_env = {secret_env_name(name): value for name, value in secrets.items()}

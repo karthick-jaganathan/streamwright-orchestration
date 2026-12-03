@@ -57,7 +57,7 @@ class DockerCommandTest(unittest.TestCase):
         self.assertEqual(pairs(streamwright, "--stream"), ["campaigns"])
         self.assertEqual(pairs(streamwright, "--output"), ["duckdb:/warehouse/u1.duckdb:google_ads_1000000001"])
         self.assertEqual(pairs(streamwright, "--summary"), ["/runs/run-1/campaigns.summary.json"])
-        self.assertEqual(pairs(streamwright, "--timezone"), ["America/New_York"])
+        self.assertIn("timezone=America/New_York", pairs(streamwright, "--set"))
         self.assertEqual(pairs(streamwright, "--allow-connector"), ["google_ads", "gaql"])
         self.assertIn("customer_ids=1000000001", pairs(streamwright, "--set"))
         self.assertIn("login_customer_id=2000000002", pairs(streamwright, "--set"))

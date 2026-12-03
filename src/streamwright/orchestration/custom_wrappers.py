@@ -8,7 +8,7 @@ the default one plus `--set campaign_ids=...` (the google_ads source's `campaign
 
 from streamwright.orchestration.wrappers import default_wrapper, node
 
-# STUB of the campaigns database: account id -> the campaign ids to pull. In production this is a query (commondb).
+# STUB of the campaigns database: account id -> the campaign ids to pull. In production this is a database query.
 # An account that is not here pulls every campaign (no filter).
 CAMPAIGN_DB = {
     "1112223333": [1, 2, 3],

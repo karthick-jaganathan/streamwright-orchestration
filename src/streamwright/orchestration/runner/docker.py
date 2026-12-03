@@ -50,7 +50,7 @@ def docker_command(argv, secret_env, image, warehouse_dir, runs_dir, repo_root=R
       rewritten to them, so the DuckDB file and the --summary JSON persist on the host;
     - every secret is `-e STREAMWRIGHT_SECRET_<NAME>` WITHOUT a value: docker copies the value from its own environment
       (run() sets it there), so no secret value is ever in this argv;
-    - other flags (--stream, --timezone, --allow-connector, ...) are passed through unchanged.
+    - other flags (--stream, --allow-connector, ...) are passed through unchanged.
 
     $STREAMWRIGHT_DOCKER_ARGS adds docker run options (e.g. "--user 1000:1000 --network streamwright"), before the image.
     """

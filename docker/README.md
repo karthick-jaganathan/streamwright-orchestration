@@ -59,7 +59,7 @@ docker run --rm --init --pull never --name streamwright-pipe-u1-1000000001-campa
   -e STREAMWRIGHT_SECRET_CLIENT_ID -e STREAMWRIGHT_SECRET_CLIENT_SECRET -e STREAMWRIGHT_SECRET_DEVELOPER_TOKEN -e STREAMWRIGHT_SECRET_REFRESH_TOKEN \
   streamwright-pipeline:local run /app/sources/ads/google_ads --stream campaigns \
   --set customer_ids=1000000001 --set login_customer_id=2000000002 --set start_date=-7d \
-  --timezone America/Los_Angeles --output duckdb:/warehouse/u1.duckdb:google_ads_1000000001 \
+  --set timezone=America/Los_Angeles --output duckdb:/warehouse/u1.duckdb:google_ads_1000000001 \
   --allow-connector google_ads --allow-connector gaql --summary /runs/<run id>/campaigns.summary.json
 ```
 
@@ -67,7 +67,7 @@ docker run --rm --init --pull never --name streamwright-pipe-u1-1000000001-campa
 - `--output duckdb:<host warehouse>/<user>.duckdb:<schema>` → `duckdb:/warehouse/<user>.duckdb:<schema>`, and
   `--summary <runs>/<run>/<node>.summary.json` → `/runs/<run>/<node>.summary.json` — both mounted, so the DuckDB file
   and the summary persist on the host (the runner reads the summary from the host path);
-- `--stream`, `--timezone`, `--allow-connector` are unchanged.
+- `--stream`, `--set`, `--allow-connector` are unchanged.
 
 **Secrets** are passed as `-e STREAMWRIGHT_SECRET_<NAME>` **without a value**: the runner puts the values only in the
 environment of the `docker` process it spawns, and docker copies them into the container. No secret value is ever in

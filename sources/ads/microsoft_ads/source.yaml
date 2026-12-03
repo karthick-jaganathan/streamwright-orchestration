@@ -6,8 +6,11 @@
 kind: source
 name: microsoft_ads
 
+timezone: "{{ config.timezone }}"     # the account's days: today, start_date and the report windows
+
 spec:
   config:
+    timezone: {type: string, default: UTC, description: "The account's IANA time zone, e.g. America/New_York"}
     account_ids: {type: list, items: string}
     customer_id: {type: string}
     start_date: {type: date, default: "-30d"}
