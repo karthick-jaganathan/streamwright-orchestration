@@ -106,7 +106,8 @@ lack) streams differently:
 A network names:
 
 - its source folder (relative to the repo root);
-- its default `timezone`;
+- its default `timezone` (`{{ ctx.timezone }}`: an account row's `timezone` wins), which its inputs pass to
+  the source's `timezone` input;
 - the `connectors` the run may load (`--allow-connector`);
 - the container `image`;
 - its `streams:` map (and optional `after:` overrides, above);
@@ -141,7 +142,7 @@ A wrapper is `wrapper(node, ctx) -> (argv, secret_env)`.
 - Secret inputs become `secret_env["STREAMWRIGHT_SECRET_<NAME>"]`.
 
 The argv, with warehouse `warehouse/<user>.duckdb` and schema `<network>_<account>`:
-`streamwright run <source> --stream <stream> --set ... --timezone <tz> --output duckdb:<warehouse>:<schema> --allow-connector ...`
+`streamwright run <source> --stream <stream> --set ... --output duckdb:<warehouse>:<schema> --allow-connector ...`
 
 #### Custom wrappers: `@node`
 

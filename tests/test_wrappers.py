@@ -27,7 +27,8 @@ class DefaultWrapperTest(unittest.TestCase):
         self.assertIn("login_customer_id=2000000002", sets(argv))
         self.assertIn("start_date=-7d", sets(argv))
         self.assertNotIn("campaign_ids", " ".join(sets(argv)))
-        self.assertEqual(argv[argv.index("--timezone") + 1], "America/New_York")
+        self.assertIn("timezone=America/New_York", sets(argv))
+        self.assertNotIn("--timezone", argv)
         output = argv[argv.index("--output") + 1]
         self.assertTrue(output.startswith("duckdb:"), output)
         self.assertTrue(output.endswith(".duckdb:google_ads_1000000001"), output)

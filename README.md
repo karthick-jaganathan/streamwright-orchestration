@@ -1,3 +1,21 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://docs.streamwright.net/img/readme/logo-dark-mode.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://docs.streamwright.net/img/readme/logo.svg">
+    <img alt="StreamWright" src="https://docs.streamwright.net/img/readme/logo-tile.svg" height="92">
+  </picture>
+</div>
+<p align="center">
+  <a href="https://github.com/karthick-jaganathan/streamwright-orchestration/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://docs.streamwright.net/orchestration/">Orchestration documentation</a>
+  ·
+  <a href="https://streamwright.net">streamwright.net</a>
+  ·
+  <a href="https://github.com/karthick-jaganathan/streamwright">StreamWright on GitHub</a>
+</p>
+
 # StreamWright Orchestration — running the streamwright CLI as Dagster pipelines (prototype)
 
 `streamwright-orchestration` (`streamwright.orchestration`) runs [StreamWright](https://github.com/karthick-jaganathan/streamwright)

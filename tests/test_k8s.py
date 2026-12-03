@@ -78,7 +78,7 @@ class K8sManifestTest(unittest.TestCase):
         self.assertEqual(command[:3], ["streamwright", "run", "/app/sources/ads/google_ads"])
         self.assertEqual(pairs(command, "--stream"), ["campaigns"])
         self.assertEqual(pairs(command, "--output"), [DUCKLAKE_OUTPUT])
-        self.assertEqual(pairs(command, "--timezone"), ["America/New_York"])
+        self.assertIn("timezone=America/New_York", pairs(command, "--set"))
         self.assertEqual(pairs(command, "--allow-connector"), ["google_ads", "gaql"])
         self.assertIn("customer_ids=1000000001", pairs(command, "--set"))
         self.assertIn("login_customer_id=2000000002", pairs(command, "--set"))

@@ -2,7 +2,7 @@
 # spec.secrets in its source.yaml). The framework knows nothing about any network: everything network specific is here.
 #
 #   source:      the source folder, relative to the repository root
-#   timezone:    the default `streamwright run --timezone` (an account row's `timezone` overrides it)
+#   timezone:    the accounts' default time zone, {{ ctx.timezone }} (an account row's `timezone` overrides it)
 #   connectors:  the connectors the run may load (`--allow-connector`, so nothing else installed can be loaded)
 #   image:       (optional) the container image a node's `streamwright run` runs in when STREAMWRIGHT_EXECUTION=docker or k8s; it must
 #                have the network's connectors (streamwright-pipeline:local: docker/build.sh).
@@ -33,6 +33,7 @@ networks:
     image: streamwright-pipeline:local             # STREAMWRIGHT_EXECUTION=docker: streamwright + the ad connectors (pipeline/docker/)
     inputs:
       customer_ids:      "{{ row.account_id }}"
+      timezone:          "{{ ctx.timezone }}"
       login_customer_id: "{{ row.login_customer_id }}"   # the manager account, when the row has one
       start_date:        "-7d"
       developer_token:   "secret:{{ app.developer_token }}"
@@ -55,6 +56,7 @@ networks:
     image: streamwright-pipeline:local
     inputs:
       account_ids:     "{{ row.account_id }}"
+      timezone:        "{{ ctx.timezone }}"
       customer_id:     "{{ row.customer_id }}"             # the manager (customer) the accounts live under
       start_date:      "-7d"
       developer_token: "secret:{{ app.developer_token }}"
@@ -77,6 +79,7 @@ networks:
     image: streamwright-pipeline:local
     inputs:
       account_ids:  "{{ row.account_id }}"                 # the ad account id, without the act_ prefix
+      timezone:     "{{ ctx.timezone }}"
       start_date:   "-7d"
       access_token: "secret:{{ row.token }}"               # the user's access token, from the account row
       app_id:       "secret:{{ app.app_id }}"              # optional
